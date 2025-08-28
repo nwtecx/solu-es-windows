@@ -1,0 +1,7 @@
+To fix the error "0x8a15000f: The data required by the source is missing," do the following:
+Renaming the file 'winget' to 'winget.old';
+Available at: AppData\Local\Microsoft\WindowsApps\Microsoft.DesktopAppInstaller
+
+Para corrigir o erro "0x8a15000f: Os dados exigidos pela origem estão ausentes", faça o seguinte: 
+Renomeie o arquivo 'winget' para 'winget.old';
+Disponível em: AppData\Local\Microsoft\WindowsApps\Microsoft.DesktopAppInstaller
