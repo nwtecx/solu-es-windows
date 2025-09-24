@@ -5,3 +5,31 @@ Available at: AppData\Local\Microsoft\WindowsApps\Microsoft.DesktopAppInstaller
 Para corrigir o erro "0x8a15000f: Os dados exigidos pela origem estão ausentes", faça o seguinte: 
 Renomeie o arquivo 'winget' para 'winget.old';
 Disponível em: AppData\Local\Microsoft\WindowsApps\Microsoft.DesktopAppInstaller
+
+# Atualizar o Winget: 
+winget source update
+
+# Atualizar a fonte: 
+Add-AppxPackage https://cdn.winget.microsoft.com/cache/source2.msix
+
+# Redefinir as fontes do Winget: 
+winget source reset --force
+
+# Reinstalar/Reparar Microsoft Store
+Get-AppXPackage -allusers Microsoft.WindowsStore | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"}
+
+# Reinstalar/Reparar App Installer (Winget)
+Get-AppxPackage -allusers Microsoft.DesktopAppInstaller | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"}
+
+# Reinstalar Winget via pacote MSIX da Microsoft
+Add-AppPackage -path "https://cdn.winget.microsoft.com/cache/source.msix."
+
+# Limpar cache temporário do WinGet
+Remove-Item -Recurse "${env:localappdata}\Temp\WinGet"
+Add-AppPackage -path "https://cdn.winget.microsoft.com/cache/source.msix"
+
+--
+winget install -s msstore --id 9NBLGGH4NNS1
+-
+Documentação:
+https://learn.microsoft.com/pt-br/windows/package-manager/winget/troubleshooting
